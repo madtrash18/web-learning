@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>setTimeout 콜백</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>시간 지연 콜백</h1>
+    <button id="startBtn">3초 타이머 시작</button>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+
+        // setTimeout : 일정 시간 후 함수 실행
+        // setTimeout(함수, 밀리초);
+
+        document.getElementById('startBtn').addEventListener('click', function() {
+            output.textContent = '시작! 3초후 메세지가 나타납니다...';
+            console.log('1. 타이머 시작');
+
+            setTimeout(function() {
+                // 이 함수는 3초 후에 실행됨.
+                output.textContent = '3초가 지났습니다!';
+                console.log('2. 3초 후 실행됨');
+            }, 3000); // 3000ms = 3초
+
+            console.log('3. 타이머 설정 완료 (바로 실행됨)');
+        })
+
+        // 실행순서:
+        // 1. 타이머 시작
+        // 3. 타이머 설정완료(바로 실행됨) <- 먼저!
+        // (3초 대기...)
+        // 2. 3초후 실행됨
+
+    </script>
+</body>
+</html>

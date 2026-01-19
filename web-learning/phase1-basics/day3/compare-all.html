@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>콜백 vs Promise vs async/await</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { 
+            margin: 5px; 
+            padding: 10px 20px; 
+            font-size: 16px; 
+        }
+        #output { 
+            margin-top: 20px; 
+            padding: 10px; 
+            background: #f0f0f0; 
+            border-radius: 4px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <h1>세 가지 방법 비교</h1>
+    <button id="callbackBtn">1. 콜백 방식</button>
+    <button id="promiseBtn">2. Promise 방식</button>
+    <button id="asyncBtn">3. async/await 방식</button>
+    <div id="output"></div>
+    
+    <script>
+        const output = document.getElementById('output');
+        
+        // === 방법 1: 콜백 ===
+        function 작업콜백(이름, 시간, 완료후) {
+            setTimeout(() => {
+                output.textContent += `${이름} 완료\n`;
+                완료후();
+            }, 시간);
+        }
+        
+        document.getElementById('callbackBtn').addEventListener('click', () => {
+            output.textContent = '=== 콜백 방식 ===\n';
+            
+            작업콜백('작업1', 1000, () => {
+                작업콜백('작업2', 1000, () => {
+                    작업콜백('작업3', 1000, () => {
+                        output.textContent += '완료!';
+                    });
+                });
+            });
+        });
+        
+        
+        // === 방법 2: Promise ===
+        function 작업Promise(이름, 시간) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    output.textContent += `${이름} 완료\n`;
+                    resolve();
+                }, 시간);
+            });
+        }
+        
+        document.getElementById('promiseBtn').addEventListener('click', () => {
+            output.textContent = '=== Promise 방식 ===\n';
+            
+            작업Promise('작업1', 1000)
+                .then(() => 작업Promise('작업2', 1000))
+                .then(() => 작업Promise('작업3', 1000))
+                .then(() => {
+                    output.textContent += '완료!';
+                });
+        });
+        
+        
+        // === 방법 3: async/await ===
+        async function 작업들실행() {
+            output.textContent = '=== async/await 방식 ===\n';
+            
+            await 작업Promise('작업1', 1000);
+            await 작업Promise('작업2', 1000);
+            await 작업Promise('작업3', 1000);
+            
+            output.textContent += '완료!';
+        }
+        
+        document.getElementById('asyncBtn').addEventListener('click', () => {
+            작업들실행();
+        });
+    </script>
+</body>
+</html>

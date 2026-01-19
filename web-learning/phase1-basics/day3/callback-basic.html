@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>콜백 기초</title>
+</head>
+<body>
+    <h1>콜백 함수 기초</h1>
+    <button id="btn">클릭</button>
+    <p id="output"></p>
+
+    <script>
+        // 콜백 함수란? 다른 함수에 인자로 전달되는 함수
+
+        // 예제 1. 간단한 콜백
+        function 인사하기(이름, 인사완료후실행할함수) {
+            console.log('안녕하세요, ' + 이름 + '님!');
+            인사완료후실행할함수();
+        };
+
+        // 사용
+        인사하기('홍길동', function() {
+            console.log('인사가 끝났습니다!');
+        });
+
+
+        // 예제 2: 결과를 전달하는 콜백
+        function 덧셈하기(a, b, 계산완료후실행할함수) {
+            const 결과 = a + b;
+            계산완료후실행할함수(결과); // 결과를 콜백에 전달
+        }
+
+        // 사용
+        덧셈하기(5, 3, function(결과) {
+            console.log('덧셈 결과: ', 결과);
+        });
+
+        // 예제 3: 버튼 클릭(이미 해봤던 것!)
+        document.getElementById('btn').addEventListener('click', function() {
+            // 이것도 콜백!
+            document.getElementById('output').textContent = '버튼이 클릭되었습니다';
+            console.log('콜백 함수가 실행됨');
+        });
+
+    </script>
+</body>
+</html>

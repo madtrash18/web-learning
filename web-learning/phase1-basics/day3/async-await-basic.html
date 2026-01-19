@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>async/await 기초</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>async/await 기초</h1>
+    <button id="startBtn">요리 시작 (async/await)</button>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+        // Promise 힘수 재사용
+        function 요리하기(음식이름, 시간) {
+            return new Promise((resolve, reject) => {
+                const 메세지 = `${음식이름} 요리 중... (${시간/1000}초)`;
+                output.textContent += 메세지 +'\n';
+                console.log(메세지);
+
+                setTimeout(() => {
+                   const 완료메세지 = `${음식이름} 완성!`;
+                   output.textContent += 완료메세지 + '\n';
+                   console.log(완료메세지);
+                   resolve(음식이름); 
+                }, 시간);
+            });
+        }
+
+        // async/await 사용
+        async function 식사준비() {
+            output.textContent = '=== 요리 시작 (async/await) ===\n';
+
+            try {
+                // await: Promise 가 끝날 때까지 기다림
+                const 밥 = await 요리하기('밥', 1000);
+                console.log(밥 + ' 받음');
+
+                const 국 = await 요리하기('국', 1500);
+                console.log(국 + ' 받음');
+
+                const 반찬 = await 요리하기('반찬', 1000);
+                console.log(반찬 + ' 받음');
+
+                const 후식 = await 요리하기('후식', 1000);
+                console.log(후식 + ' 받음');
+
+                output.textContent += '\n=== 모든 요리 완료! ===';
+            } catch (에러) {
+                console.error('요리 실패:', 에러);
+            }
+        }
+
+        document.getElementById('startBtn').addEventListener('click', function() {
+            식사준비(); // async 함수 호출
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript 기초</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            min-height: 50px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>JavaScript 기초 실습</h1>
+
+    <button id="helloBtn">인사하기</button>
+    <button id="changeColorBtn">색상 변경</button>
+    <button id="counterBtn">클릭 횟수: 0</button>
+
+    <div id="output">버튼을 클릭해보세요!</div>
+
+    <script>
+        // 1. 인사하기 버튼
+        document.getElementById('helloBtn').addEventListener('click', function() {
+            document.getElementById('output').textContent = '안녕하세요 JavaScript입니다.';
+        });
+
+        // 2. 색상 변경 버튼
+        document.getElementById('changeColorBtn').addEventListener('click', function() {
+            const output = document.getElementById('output');
+            // 랜덤 색상 생성
+            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            output.style.backgroundColor = randomColor;
+            output.textContent = '색상이 변경되었습니다!';
+        });
+
+        // 3. 카운터 버튼
+        let count = 0;
+        document.getElementById('counterBtn').addEventListener('click', function() {
+            count++;
+            this.textContent = '클릭 횟수: ' + count;
+            document.getElementById('output').textContent = '총 ' + count + '번 클릭했습니다.';
+        });
+    </script>
+
+
+</body>
+
+
+</html>

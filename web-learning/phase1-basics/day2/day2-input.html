@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>입력 처리</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            width: 300px;
+            margin-right: 10px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>이름 입력 프로그램</h1>
+
+    <div>
+        <input type="text" id="nameInput" placeholder="이름을 입력하세요">
+        <button id="greetBtn">인사하기</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        // 방법 1: 버튼 클릭으로 실행
+        document.getElementById('greetBtn').addEventListener('click', function() {
+            // 입력 필드의 값 가져오기
+            const name = document.getElementById('nameInput').value;
+
+            // 입력이 비어있는지 확인
+            if (name === '' || name.trim() === '') {
+                document.getElementById('result').textContent = '이름을 입력해주세요!';
+                document.getElementById('result').style.backgroundColor = '#ffebee';
+                return;
+            }
+
+            // 결과 표시
+            document.getElementById('result').textContent = '안녕하세요, ' + name + '님!';
+            document.getElementById('result').style.backgroundColor = '#e8f5e9';
+
+            // 입력 필드 초기화
+            document.getElementById('nameInput').value = '';
+        });
+
+        // 방법 2: Enter 키로 실행
+
+        document.getElementById('nameInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('greetBtn').click;
+            }
+        });
+    </script>
+
+</body>
+</html>

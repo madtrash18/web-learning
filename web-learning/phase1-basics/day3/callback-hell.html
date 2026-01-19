@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> 콜백 지옥</title>
+    <style>
+        body { font-family: Arial; padding: 20px;}
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>콜벡 지옥 (Callback Hell)</h1>
+    <button id="startBtn">요리시작</button>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+
+        // 요리 함수 (시간걸림)
+        function 요리하기(음식이름, 시간, 완료후실헹) {
+            const 메세지 = `${음식이름} 요리 중 ... (${시간/1000}초)\n`;
+            output.textContent += 메세지;
+            console.log(메세지);
+
+            setTimeout(function() {
+                const 완료메세지 = `${음식이름} 완성!\n`;
+                output.textContent += 완료메세지;
+                console.log(완료메세지);
+                완료후실헹() // 다음 작업 실행
+            }, 시간);
+        }
+
+        document.getElementById('startBtn').addEventListener('click', function() {
+            output.textContent = '=== 요리시작 ===\n';
+
+            //콜백 지옥!
+            요리하기('밥', 1000, function() {
+                요리하기('국', 1500, function() {
+                    요리하기('후식', 500, function() {
+                        output.textContent += '\n=== 모든 요리 완료! ===';
+                        console.log('모든 요리 완료!');
+                    });
+                });
+            });
+            // 너무 깊어짐 ... 읽기 어려움
+        });
+    </script>
+</body>
+</html>
